@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>foundog — Pitch Deck 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dist/reset.css">
+<link rel="stylesheet" href="dist/reveal.css">
+<style>
+:root {
+  --purple: #6B21A8;
+  --purple-light: #7C3AED;
+  --coral: #E8735A;
+  --teal: #0D9488;
+  --cream: #F5F0E8;
+  --dark: #1A0A2E;
+  --dark-mid: #2D1B4E;
+  --white: #FFFFFF;
+  --gray-100: #F8F7F4;
+  --gray-200: #E8E5DE;
+  --gray-600: #6B7280;
+}
+
+.reveal {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  color: var(--dark);
+}
+
+.reveal .slides { text-align: left; }
+
+.reveal .slides section {
+  padding: 36px 48px;
+  box-sizing: border-box;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  display: block !important;
+}
+
+.reveal h1 { font-weight: 900; font-size: 2.4em; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 0.2em 0; }
+.reveal h2 { font-weight: 800; font-size: 1.8em; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 0.15em 0; }
+.reveal h3 { font-weight: 700; font-size: 1.1em; line-height: 1.2; margin: 0 0 0.2em 0; }
+.reveal p, .reveal li { font-size: 0.65em; line-height: 1.45; font-weight: 400; }
+
+/* Backgrounds */
+.slide-dark { background: linear-gradient(135deg, var(--dark) 0%, #2D1054 50%, var(--purple) 100%); color: var(--white) !important; }
+.slide-dark h1,.slide-dark h2,.slide-dark h3,.slide-dark p,.slide-dark li,.slide-dark span,.slide-dark div { color: var(--white); }
+.slide-cream { background: var(--cream); color: var(--dark); }
+.slide-purple { background: var(--purple); color: var(--white) !important; }
+.slide-purple h1,.slide-purple h2,.slide-purple h3,.slide-purple p,.slide-purple li,.slide-purple span,.slide-purple div { color: var(--white); }
+
+/* Logo */
+.logo-corner { position: absolute; top: 20px; right: 28px; width: 36px; height: 36px; opacity: 0.85; z-index: 10; }
+
+/* Colors */
+.text-coral { color: var(--coral) !important; }
+.text-teal { color: var(--teal) !important; }
+.text-purple { color: var(--purple) !important; }
+.text-white { color: var(--white) !important; }
+.text-dark { color: var(--dark) !important; }
+.text-gray { color: var(--gray-600) !important; }
+
+/* Tags */
+.slide-tag { font-size: 0.5em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 4px; display: block; }
+.slide-subtitle { font-size: 0.65em; font-weight: 400; opacity: 0.7; margin-top: 0; margin-bottom: 10px; }
+.accent-line { width: 40px; height: 3px; background: var(--coral); border-radius: 2px; margin: 6px 0 10px; }
+
+/* Paw */
+.paw { position: absolute; font-size: 2.5em; opacity: 0.05; z-index: 0; }
+
+/* Bottom bar */
+.bbar { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; display: flex; }
+.bbar span:nth-child(1) { flex: 1; background: var(--purple); }
+.bbar span:nth-child(2) { flex: 1; background: var(--coral); }
+.bbar span:nth-child(3) { flex: 1; background: var(--teal); }
+
+/* Metric card */
+.mg { display: grid; gap: 14px; margin-top: 10px; }
+.mc { background: rgba(255,255,255,0.07); border-radius: 14px; padding: 18px 16px; text-align: center; border: 1px solid rgba(255,255,255,0.08); }
+.slide-cream .mc { background: var(--white); border: 1px solid rgba(107,33,168,0.06); box-shadow: 0 2px 16px rgba(26,10,46,0.04); }
+.mn { font-weight: 900; font-size: 2em; line-height: 1; letter-spacing: -0.03em; }
+.ml { font-size: 0.6em; font-weight: 500; opacity: 0.8; margin-top: 4px; }
+.md { font-size: 0.48em; opacity: 0.55; margin-top: 4px; line-height: 1.3; }
+
+/* Highlight box */
+.hbox { background: rgba(232,115,90,0.08); border-left: 3px solid var(--coral); border-radius: 0 8px 8px 0; padding: 10px 14px; margin-top: 10px; }
+.hbox p { font-size: 0.55em; font-weight: 500; line-height: 1.45; margin: 0; }
+.hbox-dark { background: rgba(255,255,255,0.05); border-left: 3px solid var(--coral); border-radius: 0 8px 8px 0; padding: 10px 14px; margin-top: 10px; }
+.hbox-dark p { font-size: 0.55em; font-weight: 500; line-height: 1.45; color: var(--white); margin: 0; }
+
+/* Two col */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Problem cards */
+.pc { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 12px; border: 1px solid rgba(255,255,255,0.06); margin-bottom: 8px; }
+.pc p { font-size: 0.52em; opacity: 0.8; line-height: 1.4; margin: 0; }
+
+/* Flow */
+.fg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+.fs { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 16px 12px; text-align: center; border: 1px solid rgba(255,255,255,0.08); position: relative; }
+.fn { font-weight: 900; font-size: 1.6em; color: var(--coral); line-height: 1; margin-bottom: 4px; }
+.fs h3 { font-size: 0.8em; margin-bottom: 4px; }
+.fs p { font-size: 0.45em; opacity: 0.7; line-height: 1.35; }
+.fa { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); font-size: 1em; color: var(--coral); z-index: 5; }
+
+/* Stat row */
+.sr { display: flex; gap: 16px; margin-top: 12px; justify-content: center; }
+.si { text-align: center; background: rgba(255,255,255,0.06); border-radius: 10px; padding: 10px 18px; border: 1px solid rgba(255,255,255,0.08); }
+.si .sn { font-weight: 900; font-size: 1.2em; line-height: 1; }
+.si .sl { font-size: 0.45em; opacity: 0.6; margin-top: 2px; }
+
+/* Pillar */
+.pg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+.pcard { background: var(--white); border-radius: 14px; padding: 18px 14px; border: 1px solid rgba(107,33,168,0.06); box-shadow: 0 2px 16px rgba(26,10,46,0.04); }
+.pcard .pi { font-size: 1.5em; margin-bottom: 6px; display: block; }
+.pcard h3 { font-size: 0.8em; font-weight: 800; margin-bottom: 4px; }
+.pcard p { font-size: 0.5em; color: var(--gray-600); margin-bottom: 8px; }
+.pcard ul { list-style: none; padding: 0; margin: 0; }
+.pcard li { font-size: 0.5em; padding: 2px 0; color: var(--dark); }
+.pcard li::before { content: "✓ "; color: var(--teal); font-weight: 700; }
+
+/* Revenue */
+.rg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+.rc { background: var(--white); border-radius: 12px; padding: 14px 10px; text-align: center; border: 1px solid rgba(107,33,168,0.06); box-shadow: 0 2px 12px rgba(26,10,46,0.03); }
+.rc h3 { font-size: 0.55em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+.ra { font-weight: 900; font-size: 1.3em; color: var(--coral); line-height: 1; }
+.rd { font-size: 0.42em; color: var(--gray-600); margin-top: 3px; }
+
+/* Funding */
+.fbar { display: flex; height: 36px; border-radius: 10px; overflow: hidden; margin: 12px 0; }
+.fseg { display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.7em; color: var(--white); }
+.fgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+.fc { background: var(--white); border-radius: 12px; padding: 14px 10px; text-align: center; border-top: 3px solid; box-shadow: 0 2px 12px rgba(26,10,46,0.03); }
+.fc:nth-child(1) { border-color: var(--purple); }
+.fc:nth-child(2) { border-color: var(--teal); }
+.fc:nth-child(3) { border-color: var(--coral); }
+.fc:nth-child(4) { border-color: var(--purple-light); }
+.fpct { font-weight: 900; font-size: 1.5em; line-height: 1; }
+.famt { font-size: 0.55em; font-weight: 700; margin: 2px 0; }
+.fc h3 { font-size: 0.6em; margin-bottom: 2px; }
+.fc p { font-size: 0.4em; color: var(--gray-600); line-height: 1.3; }
+
+/* Roadmap */
+.rmg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+.rmc { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 18px 14px; border: 1px solid rgba(255,255,255,0.08); position: relative; overflow: hidden; }
+.rmc::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.rmc:nth-child(1)::before { background: var(--coral); }
+.rmc:nth-child(2)::before { background: var(--teal); }
+.rmc:nth-child(3)::before { background: var(--purple-light); }
+.rmc .ph { font-size: 0.5em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.6; margin-bottom: 6px; }
+.rmc h3 { font-size: 0.75em; margin-bottom: 6px; }
+.rmc ul { list-style: none; padding: 0; margin: 0; }
+.rmc li { font-size: 0.48em; padding: 2px 0; opacity: 0.85; }
+.rmc li::before { content: "✓ "; color: var(--teal); font-weight: 700; }
+.rmm { font-size: 0.55em; font-weight: 700; margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+/* GTM */
+.gg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+.gc { background: var(--white); border-radius: 14px; padding: 16px 14px; border-top: 4px solid; box-shadow: 0 2px 16px rgba(26,10,46,0.04); }
+.gc:nth-child(1) { border-color: var(--coral); }
+.gc:nth-child(2) { border-color: var(--teal); }
+.gc:nth-child(3) { border-color: var(--purple); }
+.gn { font-weight: 900; font-size: 1.4em; opacity: 0.12; line-height: 1; }
+.gc h3 { font-size: 0.75em; margin-bottom: 1px; }
+.gc .gt { font-size: 0.48em; font-weight: 600; color: var(--gray-600); margin-bottom: 6px; }
+.gc ul { list-style: none; padding: 0; margin: 0; }
+.gc li { font-size: 0.48em; padding: 1px 0; color: var(--dark); }
+.gc li::before { content: "→ "; color: var(--coral); font-weight: 700; }
+.gm { font-size: 0.5em; font-weight: 700; margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--gray-200); }
+
+/* Metrics timeline */
+.mtg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+.mtc { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 18px 14px; border: 1px solid rgba(255,255,255,0.08); text-align: center; }
+.mtc h3 { font-size: 0.75em; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid rgba(255,255,255,0.1); }
+.mi { margin-bottom: 10px; }
+.mi .mnum { font-weight: 900; font-size: 1.4em; line-height: 1; }
+.mi .mlab { font-size: 0.48em; opacity: 0.6; margin-top: 2px; }
+
+/* Comp table */
+.ctbl { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 10px; border-radius: 10px; overflow: hidden; font-size: 0.9em; }
+.ctbl th { background: var(--dark); color: var(--white); font-weight: 700; font-size: 0.55em; padding: 8px 10px; text-align: left; text-transform: uppercase; letter-spacing: 0.04em; }
+.ctbl td { padding: 7px 10px; font-size: 0.55em; border-bottom: 1px solid var(--gray-200); }
+.ctbl tr:nth-child(even) td { background: rgba(107,33,168,0.03); }
+.cx { color: #DC2626; font-weight: 700; }
+.ck { color: var(--teal); font-weight: 700; }
+
+/* Team */
+.tg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
+.tc { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 14px 10px; text-align: center; border: 1px solid rgba(255,255,255,0.08); }
+.ti { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1em; margin: 0 auto 6px; }
+.tc h3 { font-size: 0.6em; margin-bottom: 1px; }
+.tc .tr { font-size: 0.42em; font-weight: 600; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+.tc ul { list-style: none; padding: 0; margin: 0; }
+.tc li { font-size: 0.4em; padding: 1px 0; opacity: 0.75; }
+.ts { font-size: 0.38em !important; font-weight: 600; color: var(--teal) !important; opacity: 1 !important; margin-top: 4px; }
+
+/* Risk */
+.rkg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+.rkc { background: var(--white); border-radius: 12px; padding: 12px; display: grid; grid-template-columns: 1fr 24px 1fr; gap: 8px; align-items: center; border: 1px solid rgba(107,33,168,0.06); box-shadow: 0 2px 12px rgba(26,10,46,0.03); }
+.rks h3 { font-size: 0.58em; margin-bottom: 2px; }
+.rks p { font-size: 0.42em; color: var(--gray-600); line-height: 1.3; margin: 0; }
+.rka { font-size: 1em; color: var(--teal); font-weight: 900; text-align: center; }
+.rb { font-size: 0.36em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 3px; display: inline-block; margin-top: 3px; }
+.rb-m { background: #FEF3C7; color: #92400E; }
+.rb-h { background: #FEE2E2; color: #991B1B; }
+.rb-l { background: #D1FAE5; color: #065F46; }
+
+/* Financial */
+.fing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+.finc { background: rgba(255,255,255,0.06); border-radius: 14px; padding: 18px 14px; text-align: center; border: 1px solid rgba(255,255,255,0.08); position: relative; }
+.finc::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
+.finc:nth-child(1)::after { background: var(--coral); }
+.finc:nth-child(2)::after { background: var(--teal); }
+.finc:nth-child(3)::after { background: var(--purple-light); }
+
+/* Quadrant */
+.qg { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; height: 260px; }
+.qc { border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: center; }
+.qc h3 { font-size: 0.5em; margin-bottom: 2px; }
+.qc p { font-size: 0.45em; line-height: 1.3; margin: 0; }
+.qc ul { list-style: none; padding: 0; margin: 4px 0 0; }
+.qc li { font-size: 0.42em; padding: 1px 0; }
+
+/* Comp layout */
+.cl { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; margin-top: 8px; }
+
+/* Character */
+.char-sm { width: 70px; border-radius: 10px; filter: drop-shadow(0 3px 10px rgba(0,0,0,0.15)); }
+
+/* Cover */
+.cover-slide {
+  display: flex !important; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: linear-gradient(160deg, var(--dark) 0%, #1E0D3A 30%, var(--purple) 70%, #7C3AED 100%);
+  padding-top: 20px !important;
+}
+.cover-logo { width: 64px; margin-bottom: 8px; filter: drop-shadow(0 4px 16px rgba(107,33,168,0.4)); }
+.cover-hero { width: 260px; margin: 10px auto; border-radius: 16px; filter: drop-shadow(0 6px 30px rgba(0,0,0,0.3)); }
+.cover-tagline { font-weight: 300; font-size: 0.7em; letter-spacing: 0.2em; text-transform: uppercase; color: var(--coral); margin-bottom: 2px; }
+.cover-pills { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+.cover-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 5px 14px; font-size: 0.55em; font-weight: 600; color: var(--white); }
+.cover-impact { display: flex; gap: 28px; justify-content: center; margin-top: 12px; }
+.ci-n { font-weight: 900; font-size: 1em; color: var(--coral); }
+.ci-l { font-size: 0.45em; opacity: 0.7; }
+
+/* Closing */
+.closing-slide {
+  display: flex !important; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: linear-gradient(160deg, var(--dark) 0%, #1E0D3A 30%, var(--purple) 70%, #7C3AED 100%);
+  padding-top: 20px !important;
+}
+.cm { display: flex; gap: 40px; justify-content: center; margin: 16px 0; }
+.cmi { text-align: center; }
+.cmi .cmn { font-weight: 900; font-size: 1.8em; line-height: 1; }
+.cmi .cml { font-size: 0.55em; opacity: 0.7; margin-top: 2px; }
+.cg { display: flex; gap: 18px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+.cg span { font-size: 0.55em; opacity: 0.8; }
+.cta { font-size: 0.55em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 16px; color: var(--coral); }
+
+/* Responsive */
+.reveal .slides { width: 960px !important; height: 540px !important; }
+
+@media print {
+  .reveal .slides section { page-break-after: always; }
+}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ===== SLIDE 1: COVER ===== -->
+<section class="cover-slide">
+  <span class="paw" style="top:15px;left:15px;transform:rotate(-15deg);">🐾</span>
+  <span class="paw" style="bottom:15px;right:15px;transform:rotate(25deg);">🐾</span>
+  <img src="assets/concept2_white_on_dark.png" class="cover-logo" alt="foundog">
+  <h1 style="font-size:2.2em;text-align:center;margin:0;color:var(--white);">foundog</h1>
+  <div class="cover-tagline">Recuperar Vidas</div>
+  <img src="assets/foundog_v2_post5.png" class="cover-hero" alt="Lucho y Selva">
+  <div class="cover-pills">
+    <span class="cover-pill">Comunidad</span>
+    <span class="cover-pill">Tecnología</span>
+    <span class="cover-pill">Impacto</span>
+  </div>
+  <div class="cover-impact">
+    <div><div class="ci-n">1,000+</div><div class="ci-l">perros recuperados/año</div></div>
+    <div><div class="ci-n">5,000+</div><div class="ci-l">adopciones facilitadas</div></div>
+  </div>
+  <p style="font-size:0.55em;opacity:0.6;margin-top:8px;text-align:center;color:var(--white);">Empresa Social Unicornio · Bogotá, Colombia</p>
+</section>
+
+<!-- ===== SLIDE 2: EL PROBLEMA ===== -->
+<section class="slide-dark">
+  <img src="assets/concept2_white_on_dark.png" class="logo-corner" alt="">
+  <span class="paw" style="bottom:30px;right:30px;transform:rotate(20deg);">🐾</span>
+  <span class="slide-tag text-coral">El Problema</span>
+  <h2>Crisis de mascotas perdidas en Bogotá</h2>
+  <div class="accent-line"></div>
+  <div class="two-col">
+    <div>
+      <div class="mg" style="grid-template-columns:1fr;">
+        <div class="mc"><div class="mn text-coral">114,000</div><div class="ml">Perros deambulantes en Bogotá</div></div>
+        <div class="mc"><div class="mn text-coral">11,000</div><div class="ml">Perros abandonados anualmente</div></div>
+        <div class="mc"><div class="mn text-coral">80%</div><div class="ml">Nunca regresan a casa</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="pc"><span style="font-size:1em;">⏰</span><p><strong>Las primeras 48 horas son críticas.</strong> Después, la probabilidad de recuperación cae 90%.</p></div>
+      <div class="pc"><span style="font-size:1em;">🏥</span><p><strong>Los refugios están saturados.</strong> Capacidad limitada, recursos insuficientes.</p></div>
+      <div class="pc"><span style="font-size:1em;">💔</span><p><strong>Familias pierden a sus mascotas.</strong> Impacto emocional y económico.</p></div>
+      <div class="pc"><span style="font-size:1em;">⚠️</span><p><strong>Crecimiento de población callejera.</strong> Riesgo de salud pública.</p></div>
+    </div>
+  </div>
+  <div class="hbox-dark"><p>Necesitamos una solución <strong style="color:var(--coral)">RÁPIDA</strong>, <strong style="color:var(--teal)">ESCALABLE</strong> y <strong style="color:var(--coral)">COMUNITARIA</strong></p></div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 3: LA OPORTUNIDAD ===== -->
+<section class="slide-cream">
+  <img src="assets/concept2_purple.png" class="logo-corner" alt="">
+  <span class="slide-tag text-purple">La Oportunidad</span>
+  <h2 class="text-dark">Mercado PetTech en crecimiento exponencial</h2>
+  <div class="accent-line"></div>
+  <div class="mg" style="grid-template-columns:repeat(3,1fr);">
+    <div class="mc"><div class="mn text-coral">7.9M</div><div class="ml text-dark">Habitantes en Bogotá</div></div>
+    <div class="mc"><div class="mn text-coral">45%</div><div class="ml text-dark">Tienen mascotas</div></div>
+    <div class="mc"><div class="mn text-coral">3.55M</div><div class="ml text-dark">Dueños potenciales</div></div>
+  </div>
+  <div class="hbox" style="margin-top:16px;">
+    <p class="text-dark"><strong>Mercado PetTech Global:</strong> Crecimiento anual de 12–15% hasta 2030. Demanda insatisfecha de soluciones rápidas, confiables y comunitarias para mascotas perdidas.</p>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 4: LA SOLUCIÓN ===== -->
+<section class="slide-dark">
+  <img src="assets/concept2_white_on_dark.png" class="logo-corner" alt="">
+  <span class="slide-tag text-coral">La Solución</span>
+  <h2>Comunidad Digital</h2>
+  <p class="slide-subtitle">Plataforma que moviliza a veterinarias, refugios y voluntarios</p>
+  <div class="fg">
+    <div class="fs">
+      <div class="fn">1</div><h3>Reportar</h3>
+      <p>Dueño sube foto del perro perdido con geolocalización automática</p>
+      <span class="fa">→</span>
+    </div>
+    <div class="fs">
+      <div class="fn">2</div><h3>Alertar</h3>
+      <p>Sistema envía notificaciones a veterinarias, refugios y comunidad en radio de 2km</p>
+      <span class="fa">→</span>
+    </div>
+    <div class="fs">
+      <div class="fn">3</div><h3>Emparejar</h3>
+      <p>IA compara con perros encontrados. 80%+ similitud = alerta automática</p>
+      <span class="fa">→</span>
+    </div>
+    <div class="fs">
+      <div class="fn">4</div><h3>Recuperar ❤️</h3>
+      <p>Comunidad ayuda a reunir dueño con mascota en &lt;48 horas</p>
+    </div>
+  </div>
+  <div class="sr">
+    <div class="si"><div class="sn text-coral">&lt;48h</div><div class="sl">Tiempo promedio de recuperación</div></div>
+    <div class="si"><div class="sn text-teal">100%</div><div class="sl">Gratis para dueños</div></div>
+    <div class="si"><div class="sn text-coral">24/7</div><div class="sl">Disponibilidad de la comunidad</div></div>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 5: PRODUCTO ===== -->
+<section class="slide-cream">
+  <img src="assets/concept2_purple.png" class="logo-corner" alt="">
+  <span class="slide-tag text-purple">Producto</span>
+  <h2 class="text-dark">3 Pilares</h2>
+  <p class="slide-subtitle text-gray">Comunidad + Chatbots + Tecnología</p>
+  <div class="pg">
+    <div class="pcard">
+      <span class="pi">🌐</span>
+      <h3 class="text-purple">Comunidad Digital</h3>
+      <p>Red social especializada para conectar dueños, veterinarias, refugios y voluntarios.</p>
+      <ul><li>Reportar mascotas perdidas</li><li>Compartir información</li><li>Grupos por localidad</li><li>Contenido educativo</li></ul>
+    </div>
+    <div class="pcard">
+      <span class="pi">🤖</span>
+      <h3 class="text-purple">Chatbot Ventas</h3>
+      <p>Asistente inteligente para veterinarias. Genera leads, gestiona consultas, facilita ventas.</p>
+      <ul><li>NLP avanzado</li><li>Integración WhatsApp</li><li>Lead scoring</li><li>Dashboard de métricas</li></ul>
+    </div>
+    <div class="pcard">
+      <span class="pi">❤️</span>
+      <h3 class="text-purple">Chatbot Terapéutico</h3>
+      <p>Apoyo emocional y conexión con terapeutas. Análisis de sentimientos, respuestas empáticas.</p>
+      <ul><li>Conversaciones empáticas</li><li>Escalamiento a humano</li><li>Historial de sesiones</li><li>Red de terapeutas</li></ul>
+    </div>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 6: EVOLUCIÓN RRR ===== -->
+<section class="slide-dark">
+  <img src="assets/concept2_white_on_dark.png" class="logo-corner" alt="">
+  <span class="slide-tag text-teal">Evolución: RRR (Mes 6)</span>
+  <h2>Red de Recuperación Rápida</h2>
+  <p class="slide-subtitle">Tecnología de punta para recuperar vidas</p>
+  <div class="mg" style="grid-template-columns:repeat(3,1fr);">
+    <div class="mc" style="text-align:center;">
+      <div style="font-size:1.5em;margin-bottom:6px;">🧠</div>
+      <h3 style="font-size:0.75em;margin-bottom:4px;">Motor IA</h3>
+      <p style="font-size:0.45em;opacity:0.7;line-height:1.35;">Emparejamiento automático entre perros perdidos y encontrados. 80%+ similitud = alerta inmediata.</p>
+    </div>
+    <div class="mc" style="text-align:center;">
+      <div style="font-size:1.5em;margin-bottom:6px;">📍</div>
+      <h3 style="font-size:0.75em;margin-bottom:4px;">Alertas Hiperlocales</h3>
+      <p style="font-size:0.45em;opacity:0.7;line-height:1.35;">Geofencing inteligente. Notificaciones a veterinarias, refugios y comunidad en radio de 2km.</p>
+    </div>
+    <div class="mc" style="text-align:center;">
+      <div style="font-size:1.5em;margin-bottom:6px;">👁️</div>
+      <h3 style="font-size:0.75em;margin-bottom:4px;">Reconocimiento Facial</h3>
+      <p style="font-size:0.45em;opacity:0.7;line-height:1.35;">Análisis de características faciales y patrón de pelaje. Precisión 85%+ en identificación.</p>
+    </div>
+  </div>
+  <div class="sr" style="margin-top:16px;">
+    <div class="si"><div class="sn text-coral">&lt;48h</div><div class="sl">Tiempo promedio de recuperación</div></div>
+    <div class="si"><div class="sn text-teal">80%</div><div class="sl">Tasa de recuperación esperada</div></div>
+    <div class="si"><div class="sn text-coral">70%+</div><div class="sl">Refugios integrados</div></div>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 7: IMPACTO ESPERADO ===== -->
+<section class="slide-cream">
+  <img src="assets/concept2_purple.png" class="logo-corner" alt="">
+  <span class="slide-tag text-purple">Impacto Esperado</span>
+  <h2 class="text-dark">Año 1 — Métricas de Éxito</h2>
+  <div class="accent-line"></div>
+  <div class="mg" style="grid-template-columns:repeat(4,1fr);">
+    <div class="mc">
+      <div style="font-size:1.3em;margin-bottom:4px;">🐾</div>
+      <div class="mn text-coral">1,000+</div>
+      <div class="ml text-dark">Perros Recuperados</div>
+      <div class="md text-gray">80% tasa de recuperación en menos de 48 horas</div>
+    </div>
+    <div class="mc">
+      <div style="font-size:1.3em;margin-bottom:4px;">❤️</div>
+      <div class="mn text-coral">5,000+</div>
+      <div class="ml text-dark">Adopciones Facilitadas</div>
+      <div class="md text-gray">Conexión entre perros y familias responsables</div>
+    </div>
+    <div class="mc">
+      <div style="font-size:1.3em;margin-bottom:4px;">👥</div>
+      <div class="mn text-coral">50,000</div>
+      <div class="ml text-dark">Usuarios Activos</div>
+      <div class="md text-gray">Comunidad comprometida con bienestar animal</div>
+    </div>
+    <div class="mc">
+      <div style="font-size:1.3em;margin-bottom:4px;">🏥</div>
+      <div class="mn text-coral">100+</div>
+      <div class="ml text-dark">Veterinarias Integradas</div>
+      <div class="md text-gray">Red de profesionales colaborando en rescate</div>
+    </div>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 8: MODELO DE NEGOCIO ===== -->
+<section class="slide-cream">
+  <img src="assets/concept2_purple.png" class="logo-corner" alt="">
+  <span class="slide-tag text-purple">Modelo de Negocio</span>
+  <h2 class="text-dark">6 fuentes de ingresos</h2>
+  <p class="slide-subtitle text-gray">Diversificadas y sostenibles</p>
+  <div class="rg">
+    <div class="rc"><h3 class="text-purple">Comunidad Premium</h3><div class="ra">$39K</div><div class="rd">2,000 usuarios × $4.99/mes</div></div>
+    <div class="rc"><h3 class="text-purple">Chatbot Ventas</h3><div class="ra">$10K</div><div class="rd">100 veterinarias × $99–299/mes</div></div>
+    <div class="rc"><h3 class="text-purple">Chatbot Terapéutico</h3><div class="ra">$7K</div><div class="rd">50 terapeutas × $149–499/mes</div></div>
+    <div class="rc"><h3 class="text-purple">RRR Premium</h3><div class="ra">$39K</div><div class="rd">2,000 usuarios × $9.99/mes</div></div>
+    <div class="rc"><h3 class="text-purple">Publicidad</h3><div class="ra">$5K</div><div class="rd">Marcas pet-friendly verificadas</div></div>
+    <div class="rc"><h3 class="text-purple">Donaciones & Grants</h3><div class="ra">$16K</div><div class="rd">Fundaciones de impacto animal</div></div>
+  </div>
+  <div style="text-align:center;margin-top:10px;">
+    <div style="font-size:0.5em;font-weight:600;color:var(--gray-600);text-transform:uppercase;letter-spacing:0.1em;">Ingresos Mensuales (Año 1)</div>
+    <div style="font-weight:900;font-size:1.8em;color:var(--purple);letter-spacing:-0.03em;">$119K</div>
+    <div style="font-size:0.45em;color:var(--gray-600);">Ingreso Mensual Promedio Año 1</div>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 9: FINANCIAMIENTO ===== -->
+<section class="slide-cream">
+  <img src="assets/concept2_purple.png" class="logo-corner" alt="">
+  <span class="slide-tag text-purple">Financiamiento Híbrido</span>
+  <h2 class="text-dark">Modelo diversificado y sostenible — Año 1</h2>
+  <div class="fbar">
+    <div class="fseg" style="flex:40;background:var(--purple);">40%</div>
+    <div class="fseg" style="flex:35;background:var(--teal);">35%</div>
+    <div class="fseg" style="flex:20;background:var(--coral);">20%</div>
+    <div class="fseg" style="flex:5;background:var(--purple-light);">5%</div>
+  </div>
+  <div class="fgrid">
+    <div class="fc"><div class="fpct text-purple">40%</div><div class="famt text-dark">$117,680 USD</div><h3 class="text-purple">Sector Público</h3><p>IDPYBA, presupuesto distrital de bienestar animal, innovación cívica</p></div>
+    <div class="fc"><div class="fpct text-teal">35%</div><div class="famt text-dark">$102,970 USD</div><h3 class="text-teal">Fondos de Impacto</h3><p>Michelson Found Animals, BID Lab, CAF, fundaciones de bienestar animal</p></div>
+    <div class="fc"><div class="fpct text-coral">20%</div><div class="famt text-dark">$58,840 USD</div><h3 class="text-coral">Sector Privado</h3><p>Patrocinios corporativos, marcas pet-friendly, aseguradoras veterinarias</p></div>
+    <div class="fc"><div class="fpct text-purple">5%</div><div class="famt text-dark">$14,710 USD</div><h3 class="text-purple">Comunidad</h3><p>Crowdfunding local, donaciones de usuarios, voluntariado</p></div>
+  </div>
+  <div style="text-align:center;margin-top:8px;">
+    <div style="font-size:0.45em;font-weight:600;color:var(--gray-600);text-transform:uppercase;letter-spacing:0.1em;">Presupuesto Total Año 1</div>
+    <div style="font-weight:900;font-size:1.6em;color:var(--purple);">$294,200 <span style="font-size:0.4em;font-weight:600;color:var(--gray-600);">USD</span></div>
+    <div style="font-size:0.4em;color:var(--gray-600);">Financiamiento diversificado reduce riesgo y asegura sostenibilidad</div>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 10: ROADMAP ===== -->
+<section class="slide-dark">
+  <img src="assets/concept2_white_on_dark.png" class="logo-corner" alt="">
+  <span class="slide-tag text-coral">Roadmap: Mes 0–6</span>
+  <h2>Evolución de producto y crecimiento</h2>
+  <div class="accent-line"></div>
+  <div class="rmg">
+    <div class="rmc">
+      <div class="ph text-coral">Mes 0–3</div>
+      <h3>Comunidad Digital</h3>
+      <ul><li>Setup infraestructura</li><li>MVP backend + frontend</li><li>Lanzamiento beta</li><li>Iteración rápida</li></ul>
+      <div class="rmm text-coral">10,000 usuarios activos</div>
+    </div>
+    <div class="rmc">
+      <div class="ph text-teal">Mes 3–6</div>
+      <h3>Chatbots Integrados</h3>
+      <ul><li>Chatbot Ventas</li><li>Chatbot Terapéutico</li><li>100 veterinarias</li><li>30 terapeutas</li></ul>
+      <div class="rmm text-teal">25,000 usuarios activos</div>
+    </div>
+    <div class="rmc">
+      <div class="ph" style="color:var(--purple-light);">Mes 6</div>
+      <h3>MVP RRR Lanzado</h3>
+      <ul><li>IA + Reconocimiento</li><li>Alertas hiperlocales</li><li>Piloto en 3 ciudades</li><li>Preparado para escalar</li></ul>
+      <div class="rmm" style="color:var(--purple-light);">Listo para expansión</div>
+    </div>
+  </div>
+  <div class="hbox-dark" style="margin-top:10px;">
+    <p><strong style="color:var(--coral);">Hito Crítico: Break-Even en Mes 3</strong> — Ingresos: $24,300 | Gastos: $22,000 | Margen: $2,300. El modelo es sostenible desde el inicio. Sin necesidad de financiamiento adicional después del seed round.</p>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 11: GO-TO-MARKET ===== -->
+<section class="slide-cream">
+  <img src="assets/concept2_purple.png" class="logo-corner" alt="">
+  <span class="slide-tag text-purple">Go-to-Market Strategy</span>
+  <h2 class="text-dark">3 fases de ejecución (12 semanas)</h2>
+  <div class="accent-line"></div>
+  <div class="gg">
+    <div class="gc">
+      <div class="gn text-coral">01</div>
+      <h3 class="text-dark">Lanzamiento</h3>
+      <div class="gt">Semana 1–2</div>
+      <ul><li>Press release en medios principales</li><li>Activación con 10 influencers</li><li>Eventos en 3 localidades piloto</li><li>Content marketing (5 artículos)</li></ul>
+      <div class="gm text-coral">Meta: 1,000 usuarios en semana 1</div>
+    </div>
+    <div class="gc">
+      <div class="gn text-teal">02</div>
+      <h3 class="text-dark">Crecimiento</h3>
+      <div class="gt">Semana 3–8</div>
+      <ul><li>Referral program (1.5x viral)</li><li>Partnerships con veterinarias</li><li>Contenido viral (#MiPerroEnBogotá)</li><li>Publicidad pagada ($3K/mes)</li></ul>
+      <div class="gm text-teal">Meta: 5,000 usuarios activos</div>
+    </div>
+    <div class="gc">
+      <div class="gn text-purple">03</div>
+      <h3 class="text-dark">Consolidación</h3>
+      <div class="gt">Semana 9–12</div>
+      <ul><li>Fundraising seed round ($500K–$1M)</li><li>Expansión a Medellín, Cali</li><li>Lanzamiento Chatbots</li><li>Thought leadership</li></ul>
+      <div class="gm text-purple">Meta: 10,000 usuarios, 3 ciudades</div>
+    </div>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 12: MÉTRICAS ===== -->
+<section class="slide-dark">
+  <img src="assets/concept2_white_on_dark.png" class="logo-corner" alt="">
+  <span class="slide-tag text-coral">Métricas de Éxito</span>
+  <h2>Progresión de crecimiento y rentabilidad</h2>
+  <div class="accent-line"></div>
+  <div class="mtg">
+    <div class="mtc">
+      <h3 class="text-coral">Mes 3</h3>
+      <div class="mi"><div class="mnum text-coral">10K</div><div class="mlab">Usuarios Activos</div></div>
+      <div class="mi"><div class="mnum text-teal">$24K</div><div class="mlab">Ingresos Mensuales</div></div>
+      <div class="mi"><div class="mnum" style="color:rgba(255,255,255,0.5);">$22K</div><div class="mlab">Gastos Mensuales</div></div>
+    </div>
+    <div class="mtc">
+      <h3 class="text-teal">Mes 6</h3>
+      <div class="mi"><div class="mnum text-coral">25K</div><div class="mlab">Usuarios Activos</div></div>
+      <div class="mi"><div class="mnum text-teal">$92K</div><div class="mlab">Ingresos Mensuales</div></div>
+      <div class="mi"><div class="mnum" style="color:rgba(255,255,255,0.5);">$36K</div><div class="mlab">Gastos Mensuales</div></div>
+    </div>
+    <div class="mtc">
+      <h3 style="color:var(--purple-light);">Año 1</h3>
+      <div class="mi"><div class="mnum text-coral">50K</div><div class="mlab">Usuarios Activos</div></div>
+      <div class="mi"><div class="mnum text-teal">$177K</div><div class="mlab">Ingresos Mensuales</div></div>
+      <div class="mi"><div class="mnum text-coral">68%</div><div class="mlab">Margen Operativo</div></div>
+    </div>
+  </div>
+  <div class="hbox-dark" style="margin-top:8px;">
+    <p><strong style="color:var(--coral);">Hito Crítico: Rentabilidad Sostenible</strong> — Mes 3: Break-even operativo. Mes 6: Margen de $56K/mes permite reinversión. Año 1: Margen de 68% demuestra modelo escalable y sostenible.</p>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 13: DIFERENCIADORES ===== -->
+<section class="slide-cream">
+  <img src="assets/concept2_purple.png" class="logo-corner" alt="">
+  <span class="slide-tag text-purple">Diferenciadores Clave</span>
+  <h2 class="text-dark">Por qué foundog es único en el mercado</h2>
+  <div class="accent-line"></div>
+  <div style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:14px;">
+    <div>
+      <table class="ctbl">
+        <thead><tr><th>Diferenciador</th><th>Competencia</th><th>foundog</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600;">Modelo</td><td class="cx">✗ Red social genérica</td><td class="ck">✓ Comunidad + Chatbots + IA</td></tr>
+          <tr><td style="font-weight:600;">Impacto Social</td><td class="cx">✗ Bajo/Ninguno</td><td class="ck">✓ 1,000+ perros/año</td></tr>
+          <tr><td style="font-weight:600;">Rentabilidad</td><td class="cx">✗ Publicidad invasiva</td><td class="ck">✓ 68% margen operativo</td></tr>
+          <tr><td style="font-weight:600;">Escalabilidad</td><td class="cx">✗ Solo horizontal</td><td class="ck">✓ Vertical + Horizontal</td></tr>
+          <tr><td style="font-weight:600;">Financiamiento</td><td class="cx">✗ Dependencia única</td><td class="ck">✓ Híbrido diversificado</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div style="background:var(--purple);border-radius:14px;padding:18px;color:var(--white);">
+        <h3 style="color:var(--white);font-size:0.75em;margin-bottom:6px;">El Único Cuadrante: Impacto + Rentabilidad</h3>
+        <p style="font-size:0.48em;color:rgba(255,255,255,0.8);line-height:1.45;">Mientras que redes sociales priorizan alcance, ONGs priorizan impacto, y startups priorizan rentabilidad, <strong style="color:var(--coral);">foundog es el único que logra los tres simultáneamente.</strong> Esto es el futuro de las empresas sociales.</p>
+      </div>
+      <div style="text-align:center;margin-top:8px;">
+        <img src="assets/foundog_v2_post1.png" class="char-sm" alt="Lucho">
+      </div>
+    </div>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 14: ANÁLISIS COMPETITIVO ===== -->
+<section class="slide-cream">
+  <img src="assets/concept2_purple.png" class="logo-corner" alt="">
+  <span class="slide-tag text-purple">Análisis Competitivo</span>
+  <h2 class="text-dark">Posicionamiento único en el mercado</h2>
+  <div class="accent-line"></div>
+  <div class="cl">
+    <div class="qg">
+      <div class="qc" style="background:rgba(107,33,168,0.05);border:1px solid rgba(107,33,168,0.1);">
+        <h3 class="text-gray">Bajo Impacto / Baja Rentabilidad</h3>
+        <p class="text-dark" style="font-weight:600;font-size:0.48em;">Redes Sociales Genéricas</p>
+        <ul><li class="text-gray">• Alto alcance, bajo impacto</li><li class="text-gray">• Monetización difícil</li></ul>
+      </div>
+      <div class="qc" style="background:rgba(13,148,136,0.08);border:1px solid rgba(13,148,136,0.12);">
+        <h3 class="text-teal">Alto Impacto / Baja Rentabilidad</h3>
+        <p class="text-dark" style="font-weight:600;font-size:0.48em;">ONGs Tradicionales</p>
+        <ul><li class="text-gray">• Alto impacto social</li><li class="text-gray">• Dependencia de donaciones</li></ul>
+      </div>
+      <div class="qc" style="background:rgba(232,115,90,0.08);border:1px solid rgba(232,115,90,0.12);">
+        <h3 class="text-coral">Bajo Impacto / Alta Rentabilidad</h3>
+        <p class="text-dark" style="font-weight:600;font-size:0.48em;">Startups de Tech</p>
+        <ul><li class="text-gray">• Alta rentabilidad</li><li class="text-gray">• Bajo impacto social</li></ul>
+      </div>
+      <div class="qc" style="background:linear-gradient(135deg,var(--purple),var(--purple-light));color:var(--white);">
+        <h3 style="color:var(--coral);font-size:0.55em;">⭐ FOUNDOG</h3>
+        <p style="color:var(--white);font-weight:700;font-size:0.48em;">Alto Impacto + Alta Rentabilidad</p>
+        <ul>
+          <li style="font-size:0.42em;color:rgba(255,255,255,0.9);">• 1,000+ vidas/año</li>
+          <li style="font-size:0.42em;color:rgba(255,255,255,0.9);">• 68% margen operativo</li>
+          <li style="font-size:0.42em;color:rgba(255,255,255,0.9);">• Propósito + Lucro</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--dark);border-radius:14px;padding:18px;color:var(--white);">
+        <h3 style="color:var(--coral);font-size:0.7em;margin-bottom:6px;">Ventaja Competitiva Única</h3>
+        <p style="font-size:0.48em;color:rgba(255,255,255,0.8);line-height:1.5;">foundog es el único modelo que combina <strong style="color:var(--teal);">impacto social medible</strong> con <strong style="color:var(--coral);">rentabilidad sostenible</strong>. No es una ONG, no es una red social genérica, es una <strong style="color:var(--white);">empresa social unicornio</strong> que demuestra que propósito y lucro no son contradictorios.</p>
+      </div>
+      <div style="text-align:center;margin-top:8px;">
+        <img src="assets/foundog_v2_post2.png" class="char-sm" alt="Selva">
+      </div>
+    </div>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 15: EQUIPO ===== -->
+<section class="slide-dark">
+  <img src="assets/concept2_white_on_dark.png" class="logo-corner" alt="">
+  <span class="slide-tag text-coral">Equipo</span>
+  <h2>Talento multidisciplinario comprometido con impacto</h2>
+  <div class="accent-line"></div>
+  <div class="tg">
+    <div class="tc">
+      <div class="ti" style="background:var(--coral);">👤</div>
+      <h3>CEO</h3><div class="tr">Líder</div>
+      <ul><li>Visión estratégica</li><li>Relaciones clave</li><li>Fundraising</li><li>Partnerships</li></ul>
+      <div class="ts">Liderazgo, Negociación, Visión</div>
+    </div>
+    <div class="tc">
+      <div class="ti" style="background:var(--teal);">⚙️</div>
+      <h3>CTO</h3><div class="tr">Tecnología</div>
+      <ul><li>Arquitectura técnica</li><li>Desarrollo backend</li><li>DevOps & Seguridad</li></ul>
+      <div class="ts">Node.js, MongoDB, AWS</div>
+    </div>
+    <div class="tc">
+      <div class="ti" style="background:var(--purple-light);">🌐</div>
+      <h3>Community Mgr</h3><div class="tr">Comunidad</div>
+      <ul><li>Crecimiento usuarios</li><li>Engagement comunitario</li></ul>
+      <div class="ts">Marketing, Redes, Estrategia</div>
+    </div>
+    <div class="tc">
+      <div class="ti" style="background:var(--coral);">🧠</div>
+      <h3>ML Engineer</h3><div class="tr">IA</div>
+      <ul><li>Modelos de IA</li><li>Reconocimiento facial</li><li>Optimización algoritmos</li></ul>
+      <div class="ts">Python, TensorFlow, CV</div>
+    </div>
+    <div class="tc">
+      <div class="ti" style="background:var(--teal);">🎨</div>
+      <h3>Designer</h3><div class="tr">Diseño</div>
+      <ul><li>UX/UI design</li><li>Identidad de marca</li><li>Experiencia usuario</li></ul>
+      <div class="ts">Figma, UX, Branding</div>
+    </div>
+  </div>
+  <div class="hbox-dark" style="margin-top:8px;">
+    <p><strong style="color:var(--coral);">Equipo Multidisciplinario</strong> — Combinación de experiencia en tech, impacto social, marketing y operaciones. Comprometidos con la misión de recuperar vidas y construir una empresa social rentable.</p>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 16: PROYECCIÓN FINANCIERA ===== -->
+<section class="slide-dark">
+  <img src="assets/concept2_white_on_dark.png" class="logo-corner" alt="">
+  <span class="slide-tag text-coral">Proyección Financiera</span>
+  <h2>Crecimiento rentable y sostenible</h2>
+  <div class="accent-line"></div>
+  <div class="fing">
+    <div class="finc">
+      <h3 style="font-size:0.7em;color:var(--coral);margin-bottom:10px;">Mes 3</h3>
+      <div style="display:flex;justify-content:space-around;margin-bottom:10px;">
+        <div><div style="font-weight:900;font-size:1.3em;color:var(--teal);">$24K</div><div style="font-size:0.45em;opacity:0.6;">Ingresos</div></div>
+        <div><div style="font-weight:900;font-size:1.3em;color:rgba(255,255,255,0.4);">$22K</div><div style="font-size:0.45em;opacity:0.6;">Gastos</div></div>
+      </div>
+      <div style="font-weight:800;font-size:0.8em;color:var(--coral);">$2,300 (9%)</div>
+      <div style="font-size:0.45em;opacity:0.6;">Margen</div>
+      <div style="margin-top:6px;font-weight:700;font-size:0.55em;color:var(--teal);">✓ Break-Even</div>
+    </div>
+    <div class="finc">
+      <h3 style="font-size:0.7em;color:var(--teal);margin-bottom:10px;">Mes 6</h3>
+      <div style="display:flex;justify-content:space-around;margin-bottom:10px;">
+        <div><div style="font-weight:900;font-size:1.3em;color:var(--teal);">$92K</div><div style="font-size:0.45em;opacity:0.6;">Ingresos</div></div>
+        <div><div style="font-weight:900;font-size:1.3em;color:rgba(255,255,255,0.4);">$36K</div><div style="font-size:0.45em;opacity:0.6;">Gastos</div></div>
+      </div>
+      <div style="font-weight:800;font-size:0.8em;color:var(--coral);">$56,980 (61%)</div>
+      <div style="font-size:0.45em;opacity:0.6;">Margen</div>
+      <div style="margin-top:6px;font-weight:700;font-size:0.55em;color:var(--teal);">✓ Altamente Rentable</div>
+    </div>
+    <div class="finc">
+      <h3 style="font-size:0.7em;color:var(--purple-light);margin-bottom:10px;">Año 1</h3>
+      <div style="display:flex;justify-content:space-around;margin-bottom:10px;">
+        <div><div style="font-weight:900;font-size:1.3em;color:var(--teal);">$177K</div><div style="font-size:0.45em;opacity:0.6;">Ingresos</div></div>
+        <div><div style="font-weight:900;font-size:1.3em;color:rgba(255,255,255,0.4);">$57K</div><div style="font-size:0.45em;opacity:0.6;">Gastos</div></div>
+      </div>
+      <div style="font-weight:800;font-size:0.8em;color:var(--coral);">$120,220 (68%)</div>
+      <div style="font-size:0.45em;opacity:0.6;">Margen</div>
+      <div style="margin-top:6px;font-weight:700;font-size:0.55em;color:var(--teal);">✓ Sostenible</div>
+    </div>
+  </div>
+  <div class="hbox-dark" style="margin-top:10px;">
+    <p><strong style="color:var(--coral);">Modelo Financiero Sólido</strong> — foundog alcanza break-even en mes 3 y genera márgenes de 68% en año 1. El modelo es sostenible sin depender de financiamiento continuo. 60% de ganancias se reinvierten en producto e impacto social.</p>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 17: RIESGOS ===== -->
+<section class="slide-cream">
+  <img src="assets/concept2_purple.png" class="logo-corner" alt="">
+  <span class="slide-tag text-purple">Riesgos y Mitigación</span>
+  <h2 class="text-dark">Estrategias de gestión de riesgos</h2>
+  <div class="accent-line"></div>
+  <div class="rkg">
+    <div class="rkc">
+      <div class="rks"><h3 class="text-dark">Adopción Lenta</h3><p>Usuarios no se unen al ritmo esperado</p><span class="rb rb-m">Prob: Media | Impacto: Alto</span></div>
+      <div class="rka">→</div>
+      <div class="rks"><h3 class="text-teal">Marketing Agresivo</h3><p>Influencers, eventos, publicidad y referral con incentivos</p></div>
+    </div>
+    <div class="rkc">
+      <div class="rks"><h3 class="text-dark">Competencia Emergente</h3><p>Competidores copian el modelo</p><span class="rb rb-h">Prob: Alta | Impacto: Medio</span></div>
+      <div class="rka">→</div>
+      <div class="rks"><h3 class="text-teal">Diferenciación Continua</h3><p>Comunidad + IA, patentes, alianzas y mejora continua</p></div>
+    </div>
+    <div class="rkc">
+      <div class="rks"><h3 class="text-dark">Problemas Técnicos</h3><p>Bugs, caídas o problemas de performance</p><span class="rb rb-m">Prob: Media | Impacto: Alto</span></div>
+      <div class="rka">→</div>
+      <div class="rks"><h3 class="text-teal">Testing Exhaustivo</h3><p>Testing automatizado, auditorías, monitoreo 24/7, SLA 99.95%</p></div>
+    </div>
+    <div class="rkc">
+      <div class="rks"><h3 class="text-dark">Regulación / Compliance</h3><p>Cambios en leyes de protección de datos</p><span class="rb rb-l">Prob: Baja | Impacto: Alto</span></div>
+      <div class="rka">→</div>
+      <div class="rks"><h3 class="text-teal">Compliance desde Día 1</h3><p>Asesoría legal, cumplimiento Ley 1581/2012 y auditorías</p></div>
+    </div>
+  </div>
+  <div class="hbox" style="margin-top:6px;">
+    <p class="text-dark"><strong>Gestión Proactiva de Riesgos</strong> — Los riesgos identificados son manejables con estrategias claras. El equipo está preparado para adaptarse rápidamente.</p>
+  </div>
+  <div class="bbar"><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== SLIDE 18: CLOSING ===== -->
+<section class="closing-slide">
+  <span class="paw" style="top:15px;left:15px;transform:rotate(-15deg);">🐾</span>
+  <span class="paw" style="bottom:15px;right:15px;transform:rotate(25deg);">🐾</span>
+  <span class="paw" style="top:50px;right:50px;transform:rotate(10deg);">🐾</span>
+  <span class="paw" style="bottom:50px;left:40px;transform:rotate(-20deg);">🐾</span>
+  <img src="assets/concept2_white_on_dark.png" style="width:56px;margin-bottom:8px;" alt="foundog">
+  <h2 style="font-size:1.8em;text-align:center;margin:0 0 2px 0;color:var(--white);">Únete a la Revolución</h2>
+  <p style="font-size:0.65em;text-align:center;opacity:0.7;margin:0 0 12px 0;color:var(--white);">Invierte en Impacto + Rentabilidad</p>
+  <div class="cm">
+    <div class="cmi"><div class="cmn text-coral">1,000+</div><div class="cml">Vidas Recuperadas/Año</div></div>
+    <div class="cmi"><div class="cmn text-teal">45%</div><div class="cml">Margen Operativo<br><span style="font-size:0.7em;opacity:0.8;">(escenario conservador)</span></div></div>
+    <div class="cmi"><div class="cmn text-coral">3x</div><div class="cml">Retorno en 3 Años</div></div>
+  </div>
+  <div style="width:40px;height:2px;background:var(--coral);margin:12px auto;"></div>
+  <p style="font-size:0.6em;text-align:center;font-weight:600;margin:0 0 4px 0;color:var(--white);">Contacto</p>
+  <div class="cg">
+    <span>📧 hola@foundog.com</span>
+    <span>📞 +57 316 211 7395</span>
+    <span>🌐 www.foundog.com</span>
+    <span>📸 @getfoundog</span>
+    <span>💼 linkedin.com/company/foundog</span>
+  </div>
+  <p style="font-size:0.75em;text-align:center;margin-top:14px;font-weight:500;opacity:0.8;color:var(--white);">Porque cada perro merece una segunda oportunidad ❤️</p>
+  <div class="cta">INVIERTE AHORA · ÚNETE A NUESTRO EQUIPO · CONVIÉRTETE EN PARTNER</div>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  hashOneBasedIndex: false,
+  respondToHashChanges: true,
+  width: 960,
+  height: 540,
+  margin: 0,
+  minScale: 0.2,
+  maxScale: 2.0,
+  transition: 'slide',
+  transitionSpeed: 'default',
+  backgroundTransition: 'fade',
+  center: false,
+  controls: true,
+  controlsTutorial: false,
+  progress: true,
+  slideNumber: true,
+  keyboard: true,
+  overview: true,
+  touch: true,
+  display: 'block'
+});
+</script>
+</body>
+</html>
